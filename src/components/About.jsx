@@ -54,7 +54,7 @@ const About = () => {
   const startCounting = () => {
     let projectsCount = 0;
     const projectsInterval = setInterval(() => {
-      if (projectsCount < 5) {
+      if (projectsCount < 10) {
         projectsCount++;
         setCountedProjects(projectsCount);
       } else {
@@ -64,7 +64,7 @@ const About = () => {
 
     let techCount = 0;
     const techInterval = setInterval(() => {
-      if (techCount < 7) {
+      if (techCount < 10) {
         techCount++;
         setCountedTechnologies(techCount);
       } else {
@@ -182,8 +182,8 @@ const About = () => {
   ];
 
   const achievements = [
-    { number: '11+', label: 'Projects Completed', icon: FiCode, desc: 'Web Applications', count: countedProjects },
-    { number: '11+', label: 'Technologies', icon: FiTrendingUp, desc: 'Mastered', count: countedTechnologies },
+    { number: '10+', label: 'Projects Completed', icon: FiCode, desc: 'Web Applications', count: countedProjects },
+    { number: '10+', label: 'Technologies', icon: FiTrendingUp, desc: 'Mastered', count: countedTechnologies },
     { number: '4th', label: 'Year Student', icon: FaUserGraduate, desc: 'SLIIT', count: null },
     { number: 'BSc', label: 'IT Degree', icon: FiAward, desc: 'Information Technology', count: null }
   ];
