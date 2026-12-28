@@ -182,8 +182,8 @@ const About = () => {
   ];
 
   const achievements = [
-    { number: '10+', label: 'Projects Completed', icon: FiCode, desc: 'Web Applications', count: countedProjects },
-    { number: '10+', label: 'Technologies', icon: FiTrendingUp, desc: 'Mastered', count: countedTechnologies },
+    { number: '11+', label: 'Projects Completed', icon: FiCode, desc: 'Web Applications', count: countedProjects },
+    { number: '11+', label: 'Technologies', icon: FiTrendingUp, desc: 'Mastered', count: countedTechnologies },
     { number: '4th', label: 'Year Student', icon: FaUserGraduate, desc: 'SLIIT', count: null },
     { number: 'BSc', label: 'IT Degree', icon: FiAward, desc: 'Information Technology', count: null }
   ];
