@@ -184,7 +184,7 @@ const About = () => {
   const achievements = [
     { number: '10+', label: 'Projects Completed', icon: FiCode, desc: 'Web Applications', count: countedProjects },
     { number: '10+', label: 'Technologies', icon: FiTrendingUp, desc: 'Mastered', count: countedTechnologies },
-    { number: '3rd', label: 'Year Student', icon: FaUserGraduate, desc: 'SLIIT', count: null },
+    { number: '4th', label: 'Year Student', icon: FaUserGraduate, desc: 'SLIIT', count: null },
     { number: 'BSc', label: 'IT Degree', icon: FiAward, desc: 'Information Technology', count: null }
   ];
 
@@ -324,7 +324,7 @@ const About = () => {
                     className="px-2 py-1 sm:px-3 sm:py-1 bg-emerald-500/10 text-emerald-400 text-xs sm:text-sm rounded-full border border-emerald-500/20 ml-2 flex-shrink-0"
                     whileHover={{ scale: 1.05 }}
                   >
-                    3rd Year
+                    4th Year
                   </motion.span>
                 </div>
               </div>
@@ -347,7 +347,7 @@ const About = () => {
                   className="text-sm sm:text-base lg:text-lg leading-relaxed"
                   variants={itemVariants}
                 >
-                  I'm a passionate <span className="text-emerald-400 font-semibold">3rd year IT undergraduate</span> at 
+                  I'm a passionate <span className="text-emerald-400 font-semibold">4th year IT undergraduate</span> at 
                   Sri Lanka Institute of Information Technology (SLIIT), currently pursuing my 
                   <span className="text-cyan-400 font-semibold"> Bachelor's degree in Information Technology</span>.
                 </motion.p>
