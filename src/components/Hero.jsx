@@ -22,7 +22,7 @@ const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showCursor, setShowCursor] = useState(true);
   const [isTypingComplete, setIsTypingComplete] = useState(false);
-  const fullTitle = "3rd Year IT Undergraduate";
+  const fullTitle = "4th Year IT Undergraduate";
 
   useEffect(() => {
     if (inView) {
