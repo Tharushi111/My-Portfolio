@@ -12,6 +12,7 @@ import {
   FiBell,
   FiBarChart2,
   FiCheckCircle,
+  FiCheckSquare,
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -141,7 +142,7 @@ const Projects = () => {
         "https://github.com/Tharushi111/IT3040-Assignment1_singlish-sinhala-transliteration-testing-pixelssuite-chat-translator",
       liveLink: null,
       featured: true,
-      type: "Testing",
+      type: "testing",
       category: "Academic Project",
       status: "Completed",
     },
@@ -207,6 +208,7 @@ const Projects = () => {
     { id: "all", label: "All Projects", icon: FiCode },
     { id: "web", label: "Web Apps", icon: FiGlobe },
     { id: "mobile", label: "Mobile Apps", icon: FiSmartphone },
+    { id: "testing", label: "Testing", icon: FiCheckSquare },
     { id: "featured", label: "Featured", icon: FiStar },
     { id: "client", label: "Client Work", icon: FiBriefcase },
   ];
@@ -220,6 +222,7 @@ const Projects = () => {
 
   const getTypeIcon = (project) => {
     if (project.client) return <FiBriefcase className="h-4 w-4" />;
+    if (project.type === "testing") return <FiCheckSquare className="h-4 w-4" />;
     if (project.type === "mobile") return <FiSmartphone className="h-4 w-4" />;
     return <FiGlobe className="h-4 w-4" />;
   };
@@ -235,12 +238,12 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden bg-[#06111f] py-16 sm:py-20 lg:py-28"
+      className="relative overflow-hidden bg-[#09090f] py-16 sm:py-20 lg:py-28"
     >
-      <div className="absolute inset-0">
-        <div className="absolute left-[-120px] top-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
-        <div className="absolute right-[-120px] top-40 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl" />
-        <div className="absolute bottom-[-120px] left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-500/10 blur-3xl" />
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute left-[-120px] top-24 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl" />
+        <div className="absolute right-[-120px] top-40 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
+        <div className="absolute bottom-[-120px] left-1/2 h-96 w-96 -tranzinc-x-1/2 rounded-full bg-purple-500/10 blur-3xl" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:44px_44px]" />
       </div>
 
@@ -250,7 +253,7 @@ const Projects = () => {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-300"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-4 py-2 text-sm font-semibold text-violet-300"
           >
             <FiCode />
             Portfolio Showcase
@@ -264,7 +267,7 @@ const Projects = () => {
             className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
             Featured{" "}
-            <span className="bg-gradient-to-r from-emerald-300 via-cyan-300 to-lime-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-violet-300 via-indigo-300 to-indigo-300 bg-clip-text text-transparent">
               Projects
             </span>
           </motion.h2>
@@ -274,7 +277,7 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.16 }}
-            className="mt-5 text-base leading-8 text-slate-300 sm:text-lg"
+            className="mt-5 text-base leading-8 text-zinc-300 sm:text-lg"
           >
             A collection of my full-stack web applications, mobile projects,
             academic systems, and client-based development work.
@@ -285,11 +288,13 @@ const Projects = () => {
           {filters.map((filter) => (
             <button
               key={filter.id}
+              type="button"
+              aria-pressed={activeFilter === filter.id}
               onClick={() => setActiveFilter(filter.id)}
               className={`group inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-300 sm:px-5 ${
                 activeFilter === filter.id
-                  ? "border-emerald-400 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/25"
-                  : "border-white/10 bg-white/5 text-slate-300 hover:border-emerald-400/40 hover:bg-white/10 hover:text-white"
+                  ? "border-violet-400 bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-lg shadow-violet-500/25"
+                  : "border-white/10 bg-white/5 text-zinc-300 hover:border-violet-400/40 hover:bg-white/10 hover:text-white"
               }`}
             >
               <filter.icon className="h-4 w-4" />
@@ -315,9 +320,9 @@ const Projects = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
                 whileHover={{ y: -8 }}
-                className={`group relative overflow-hidden rounded-[28px] border bg-white/[0.055] shadow-2xl backdrop-blur-xl transition-all duration-500 ${
+                className={`group relative overflow-hidden rounded-[28px] border bg-[#151520] shadow-2xl backdrop-blur-xl transition-all duration-500 ${
                   project.special
-                    ? "border-emerald-400/40 md:col-span-2 lg:col-span-2"
+                    ? "border-violet-400/40 md:col-span-2 lg:col-span-2"
                     : project.client
                     ? "border-amber-400/30"
                     : "border-white/10"
@@ -326,10 +331,10 @@ const Projects = () => {
                 <div
                   className={`absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${
                     project.special
-                      ? "bg-gradient-to-br from-emerald-500/15 via-cyan-500/10 to-transparent"
+                      ? "bg-gradient-to-br from-violet-500/15 via-indigo-500/10 to-transparent"
                       : project.client
                       ? "bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-transparent"
-                      : "bg-gradient-to-br from-emerald-500/10 via-cyan-500/5 to-transparent"
+                      : "bg-gradient-to-br from-violet-500/10 via-indigo-500/5 to-transparent"
                   }`}
                 />
 
@@ -339,30 +344,27 @@ const Projects = () => {
                     alt={project.title}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06111f] via-[#06111f]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090f] via-[#09090f]/30 to-transparent" />
 
-                  <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/15 px-3 py-1.5 text-xs font-bold text-emerald-300 backdrop-blur-md">
-                      <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                  <div className="absolute left-4 right-4 top-4 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/30 bg-violet-400/15 px-3 py-1.5 text-xs font-bold text-violet-300 backdrop-blur-md">
+                      <span className="h-2 w-2 rounded-full bg-violet-300" />
                       {project.status}
                     </span>
 
                     {project.featured && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/15 px-3 py-1.5 text-xs font-bold text-cyan-300 backdrop-blur-md">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/15 px-3 py-1.5 text-xs font-bold text-indigo-300 backdrop-blur-md">
                         <FiStar />
                         Featured
                       </span>
                     )}
-                  </div>
-
-                  <div className="absolute right-4 top-4">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-md ${
                         project.client
                           ? "border-amber-400/40 bg-amber-400/15 text-amber-300"
                           : project.special
-                          ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-300"
-                          : "border-white/15 bg-black/30 text-slate-200"
+                          ? "border-violet-400/40 bg-violet-400/15 text-violet-300"
+                          : "border-white/15 bg-black/30 text-zinc-200"
                       }`}
                     >
                       {getTypeIcon(project)}
@@ -375,7 +377,7 @@ const Projects = () => {
                       <h3 className="text-2xl font-extrabold text-white">
                         {project.title}
                       </h3>
-                      <p className="mt-1 text-sm font-medium text-emerald-200">
+                      <p className="mt-1 text-sm font-medium text-violet-200">
                         {project.subtitle}
                       </p>
                     </div>
@@ -383,13 +385,13 @@ const Projects = () => {
                 </div>
 
                 <div className="relative p-6 sm:p-7">
-                  <p className="text-sm leading-7 text-slate-300">
+                  <p className="text-sm leading-7 text-zinc-300">
                     {project.description}
                   </p>
 
                   {project.contribution && (
-                    <div className="mt-5 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
-                      <p className="text-sm font-semibold leading-7 text-emerald-200">
+                    <div className="mt-5 rounded-2xl border border-violet-400/20 bg-violet-400/10 p-4">
+                      <p className="text-sm font-semibold leading-7 text-violet-200">
                         {project.contribution}
                       </p>
                     </div>
@@ -400,9 +402,9 @@ const Projects = () => {
                       {project.highlights.map((item) => (
                         <div
                           key={item}
-                          className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-200"
+                          className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-zinc-200"
                         >
-                          <span className="text-emerald-300">
+                          <span className="text-violet-300">
                             {getHighlightIcon(item)}
                           </span>
                           {item}
@@ -415,7 +417,7 @@ const Projects = () => {
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-xl border border-white/10 bg-slate-950/50 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-emerald-400/40 hover:text-emerald-300"
+                        className="rounded-xl border border-white/10 bg-zinc-950/50 px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-violet-400/40 hover:text-violet-300"
                       >
                         {tech}
                       </span>
@@ -429,7 +431,7 @@ const Projects = () => {
                           href={project.githubLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-300"
+                          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-zinc-300 transition hover:border-violet-400/40 hover:bg-violet-400/10 hover:text-violet-300"
                         >
                           <FiGithub />
                           Code
@@ -441,7 +443,7 @@ const Projects = () => {
                           href={project.liveLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300"
+                          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-zinc-300 transition hover:border-indigo-400/40 hover:bg-indigo-400/10 hover:text-indigo-300"
                         >
                           <FiExternalLink />
                           Demo
@@ -452,7 +454,7 @@ const Projects = () => {
                     <span
                       className={`h-3 w-3 rounded-full ${
                         project.status === "Completed"
-                          ? "bg-emerald-400 shadow-lg shadow-emerald-400/50"
+                          ? "bg-violet-400 shadow-lg shadow-violet-400/50"
                           : "bg-amber-400"
                       }`}
                     />
@@ -464,11 +466,11 @@ const Projects = () => {
         </AnimatePresence>
 
         <div className="mt-16 text-center">
-          <div className="mx-auto max-w-2xl rounded-[28px] border border-emerald-400/20 bg-white/[0.055] p-8 shadow-2xl backdrop-blur-xl">
+          <div className="mx-auto max-w-2xl rounded-[28px] border border-violet-400/20 bg-[#151520] p-8 shadow-2xl backdrop-blur-xl">
             <h3 className="text-2xl font-bold text-white">
               Want to explore more?
             </h3>
-            <p className="mt-3 text-sm leading-7 text-slate-300">
+            <p className="mt-3 text-sm leading-7 text-zinc-300">
               Visit my GitHub profile to see more projects, experiments, and
               development work.
             </p>
@@ -477,7 +479,7 @@ const Projects = () => {
               href="https://github.com/Tharushi111"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3 font-bold text-white shadow-xl shadow-emerald-500/25 transition hover:scale-105"
+              className="mt-6 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 px-6 py-3 font-bold text-white shadow-xl shadow-violet-500/25 transition hover:scale-105"
             >
               <FiGithub />
               Explore My GitHub

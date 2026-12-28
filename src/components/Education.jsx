@@ -1,12 +1,31 @@
+
 import React, { useEffect } from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FaGraduationCap, FaBook, FaSchool, FaCalendarAlt, FaChartLine, FaCheckCircle } from 'react-icons/fa';
-import { FiTarget, FiAward } from 'react-icons/fi';
+
+import {
+  FaGraduationCap,
+  FaBook,
+  FaSchool,
+  FaCalendarAlt,
+  FaChartLine,
+  FaCheckCircle
+} from 'react-icons/fa';
+
+import {
+  FiTarget,
+  FiAward,
+  FiClock
+} from 'react-icons/fi';
 
 const Education = () => {
+
   const controls = useAnimation();
-  const [ref, inView] = useInView({ threshold: 0.15, triggerOnce: true });
+
+  const [ref, inView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  });
 
   useEffect(() => {
     if (inView) {
@@ -21,7 +40,6 @@ const Education = () => {
       institution: "Sri Lanka Institute of Information Technology (SLIIT)",
       period: "2023 – Present",
       icon: FaGraduationCap,
-      color: "from-emerald-400 to-cyan-500",
       status: "In Progress",
       cgpa: "3.78",
       achievements: [
@@ -36,7 +54,6 @@ const Education = () => {
       institution: "Gnanodaya National College Kalutara",
       period: "2020 – 2022",
       icon: FaBook,
-      color: "from-blue-500 to-indigo-600",
       status: "Completed",
       achievements: [
         "Subjects: Accounting, Business Management, Economics",
@@ -49,7 +66,6 @@ const Education = () => {
       institution: "Gnanodaya National College Kalutara",
       period: "2019",
       icon: FaSchool,
-      color: "from-purple-500 to-pink-500",
       status: "Completed",
       achievements: [
         "Excellent results in ICT and Mathematics",
@@ -58,151 +74,696 @@ const Education = () => {
     }
   ];
 
+  // Animation Variants
+
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {
+      opacity: 0
+    },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 }
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.1
+      }
     }
   };
 
   const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: "easeOut" } }
+    hidden: {
+      y: 30,
+      opacity: 0
+    },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.7,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
   };
 
   return (
-    <section id="education" className="relative py-12 sm:py-16 lg:py-20 xl:py-24 bg-[#030712] overflow-hidden" ref={ref}>
-      {/* Background Glows - Responsive */}
-      <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 bg-emerald-500/10 blur-[80px] sm:blur-[100px] lg:blur-[120px] rounded-full -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 bg-blue-500/10 blur-[80px] sm:blur-[100px] lg:blur-[120px] rounded-full -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <motion.div 
+    <section
+      id="education"
+      ref={ref}
+      className="
+        relative overflow-hidden
+        bg-[#09090f] text-white
+        py-16 sm:py-20 lg:py-28
+      "
+    >
+
+      {/* Background Effects */}
+
+      <div
+        className="
+          absolute inset-0
+          pointer-events-none overflow-hidden
+        "
+        aria-hidden="true"
+      >
+
+        {/* Subtle Grid */}
+
+        <div
+          className="absolute inset-0 opacity-[0.025]"
+          style={{
+            backgroundImage: `
+              linear-gradient(#ffffff 1px, transparent 1px),
+              linear-gradient(90deg, #ffffff 1px, transparent 1px)
+            `,
+            backgroundSize: '65px 65px'
+          }}
+        />
+
+        {/* Violet Glow */}
+
+        <div
+          className="
+            absolute -top-32 left-1/4
+            w-80 h-80 lg:w-[450px] lg:h-[450px]
+            bg-violet-600/10
+            rounded-full blur-[140px]
+          "
+        />
+
+        {/* Indigo Glow */}
+
+        <div
+          className="
+            absolute -bottom-32 right-0
+            w-80 h-80 lg:w-[450px] lg:h-[450px]
+            bg-indigo-600/10
+            rounded-full blur-[140px]
+          "
+        />
+
+      </div>
+
+      {/* Main Container */}
+
+      <div
+        className="
+          relative z-10
+          max-w-7xl mx-auto
+          px-6 sm:px-10 lg:px-16
+        "
+      >
+
+        {/* Section Header */}
+
+        <motion.div
           initial="hidden"
           animate={controls}
           variants={containerVariants}
-          className="text-center mb-12 sm:mb-16 lg:mb-20"
+          className="
+            text-center
+            mb-12 sm:mb-16 lg:mb-20
+          "
         >
-          <motion.span 
+
+          {/* Section Label */}
+
+          <motion.div
             variants={itemVariants}
-            className="inline-block px-3 py-1 sm:px-4 sm:py-1.5 mb-3 sm:mb-4 text-xs sm:text-sm font-medium tracking-wider text-emerald-400 uppercase bg-emerald-400/10 border border-emerald-400/20 rounded-full"
+            className="
+              inline-flex items-center
+              gap-3 mb-5
+            "
           >
-            Academic Background
-          </motion.span>
-          <motion.h2 
+
+            <span
+              className="
+                w-8 h-[2px]
+                bg-gradient-to-r
+                from-violet-400 to-indigo-400
+              "
+            />
+
+            <span
+              className="
+                text-violet-400
+                text-xs sm:text-sm
+                font-medium uppercase
+                tracking-[0.25em]
+              "
+            >
+              Academic Background
+            </span>
+
+            <span
+              className="
+                w-8 h-[2px]
+                bg-gradient-to-r
+                from-indigo-400 to-violet-400
+              "
+            />
+
+          </motion.div>
+
+          {/* Section Title */}
+
+          <motion.h2
             variants={itemVariants}
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-4 sm:mb-6 tracking-tight"
+            className="
+              text-3xl sm:text-4xl
+              md:text-5xl lg:text-6xl
+              font-bold tracking-tight
+              text-zinc-100 mb-5
+            "
           >
-            Education <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Journey</span>
+
+            Education{' '}
+
+            <span
+              className="
+                text-transparent bg-clip-text
+                bg-gradient-to-r
+                from-violet-300
+                via-violet-400
+                to-indigo-400
+              "
+            >
+              Journey.
+            </span>
+
           </motion.h2>
-          <motion.p variants={itemVariants} className="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base lg:text-lg px-4 sm:px-0">
-            A chronological look at my academic foundations and technical certifications.
+
+          {/* Description */}
+
+          <motion.p
+            variants={itemVariants}
+            className="
+              max-w-2xl mx-auto
+              text-sm sm:text-base lg:text-lg
+              text-zinc-400 leading-relaxed
+            "
+          >
+            A chronological look at my academic foundations
+            and educational achievements.
           </motion.p>
+
         </motion.div>
 
-        {/* Timeline/Grid Container - Responsive columns */}
-        <motion.div 
+        {/* Education Cards */}
+
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={controls}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 relative"
+          className="
+            grid grid-cols-1
+            md:grid-cols-2 lg:grid-cols-3
+            gap-5 sm:gap-6 lg:gap-8
+          "
         >
+
           {educationData.map((edu, index) => (
-            <motion.div
-              key={index}
+
+            <motion.article
+              key={edu.title}
               variants={itemVariants}
-              whileHover={{ y: -8 }}
-              className="relative group h-full"
+              whileHover={{ y: -7 }}
+              className={`
+                group relative h-full
+                rounded-3xl
+                border transition-all duration-500
+
+                ${edu.cgpa
+                  ? `
+                    border-violet-500/30
+                    hover:border-violet-400/60
+                  `
+                  : `
+                    border-white/10
+                    hover:border-violet-400/30
+                  `
+                }
+              `}
             >
-              <div className="h-full relative z-10 p-6 sm:p-7 lg:p-8 rounded-2xl sm:rounded-3xl bg-gray-900/40 border border-white/5 backdrop-blur-xl hover:border-emerald-500/30 transition-all duration-500 shadow-lg sm:shadow-xl lg:shadow-2xl">
-                
-                {/* Top Badge & Date */}
-                <div className="flex justify-between items-start mb-6 sm:mb-8">
-                  <div className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-br ${edu.color} shadow-lg shadow-emerald-500/20`}>
-                    <edu.icon className="text-xl sm:text-2xl text-white" />
+
+              {/* Card Hover Glow */}
+
+              <div
+                className="
+                  absolute -inset-px rounded-3xl
+                  bg-gradient-to-br
+                  from-violet-500/10
+                  to-indigo-500/5
+                  opacity-0 group-hover:opacity-100
+                  transition-opacity duration-500
+                  pointer-events-none
+                "
+              />
+
+              {/* Card Content */}
+
+              <div
+                className="
+                  relative h-full flex flex-col
+                  rounded-3xl
+                  bg-[#151520]
+                  p-6 sm:p-7 lg:p-8
+                  shadow-xl shadow-black/20
+                "
+              >
+
+                {/* Top Icon and Date */}
+
+                <div
+                  className="
+                    flex items-start justify-between
+                    gap-3 mb-7
+                  "
+                >
+
+                  {/* Education Icon */}
+
+                  <motion.div
+                    whileHover={{
+                      scale: 1.08,
+                      rotate: 5
+                    }}
+                    className="
+                      w-14 h-14 sm:w-16 sm:h-16
+                      flex items-center justify-center
+                      rounded-2xl
+                      bg-violet-500/10
+                      border border-violet-400/20
+                      flex-shrink-0
+                    "
+                  >
+
+                    <edu.icon
+                      className="
+                        text-2xl sm:text-3xl
+                        text-violet-400
+                      "
+                    />
+
+                  </motion.div>
+
+                  {/* Period */}
+
+                  <div
+                    className="
+                      inline-flex items-center gap-2
+                      px-3 py-2
+                      rounded-lg
+                      bg-white/[0.03]
+                      border border-white/[0.06]
+                    "
+                  >
+
+                    <FaCalendarAlt
+                      className="
+                        text-violet-400 text-xs
+                        shrink-0
+                      "
+                    />
+
+                    <span
+                      className="
+                        text-xs font-medium
+                        text-zinc-400
+                      "
+                    >
+                      {edu.period}
+                    </span>
+
                   </div>
-                  <span className="flex items-center gap-1 sm:gap-1.5 text-xs font-bold text-gray-400 uppercase tracking-widest">
-                    <FaCalendarAlt className="text-emerald-400 text-xs sm:text-sm" />
-                    <span className="text-xs sm:text-xs">{edu.period}</span>
-                  </span>
+
                 </div>
 
-                {/* Content */}
-                <div className="space-y-3 sm:space-y-4">
-                  <div>
-                    <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors duration-300 line-clamp-2">
-                      {edu.title}
-                    </h3>
-                    <p className="text-emerald-400/90 font-medium mt-1 text-xs sm:text-sm uppercase tracking-wide line-clamp-2">
-                      {edu.subtitle}
-                    </p>
-                  </div>
+                {/* Education Information */}
 
-                  <p className="text-gray-400 leading-relaxed font-medium text-sm sm:text-base">
+                <div className="space-y-3">
+
+                  <h3
+                    className="
+                      text-xl sm:text-2xl
+                      font-bold tracking-tight
+                      text-zinc-100
+                      group-hover:text-violet-300
+                      transition-colors duration-300
+                    "
+                  >
+                    {edu.title}
+                  </h3>
+
+                  <p
+                    className="
+                      text-sm font-medium
+                      text-violet-300
+                      leading-relaxed
+                    "
+                  >
+                    {edu.subtitle}
+                  </p>
+
+                  <p
+                    className="
+                      text-sm sm:text-base
+                      text-zinc-400
+                      leading-relaxed
+                    "
+                  >
                     {edu.institution}
                   </p>
 
-                  {/* CGPA Card for Highlight */}
-                  {edu.cgpa && (
-                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/5 border border-white/10 mt-4 sm:mt-6">
-                      <div className="p-1.5 sm:p-2 bg-emerald-400/20 rounded-md sm:rounded-lg flex-shrink-0">
-                        <FaChartLine className="text-emerald-400 text-base sm:text-lg" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs text-gray-500 uppercase font-bold tracking-[0.1em] truncate">Current Grade</p>
-                        <p className="text-lg sm:text-xl font-bold text-white truncate">
-                          {edu.cgpa} <span className="text-xs sm:text-sm text-gray-500">/ 4.00</span>
-                        </p>
-                      </div>
-                    </div>
-                  )}
+                </div>
 
-                  {/* Achievements */}
-                  <ul className="space-y-2 sm:space-y-3 pt-3 sm:pt-4">
+                {/* CGPA Highlight Card */}
+
+                {edu.cgpa && (
+
+                  <div
+                    className="
+                      relative overflow-hidden
+                      mt-6 p-4 sm:p-5
+                      rounded-2xl
+                      bg-gradient-to-br
+                      from-violet-500/10
+                      to-indigo-500/5
+                      border border-violet-400/20
+                    "
+                  >
+
+                    <div
+                      className="
+                        absolute -top-8 -right-8
+                        w-24 h-24
+                        bg-violet-500/15
+                        rounded-full blur-2xl
+                        pointer-events-none
+                      "
+                    />
+
+                    <div
+                      className="
+                        relative flex items-center
+                        gap-4
+                      "
+                    >
+
+                      <div
+                        className="
+                          w-11 h-11
+                          flex items-center justify-center
+                          rounded-xl
+                          bg-violet-500/15
+                          flex-shrink-0
+                        "
+                      >
+
+                        <FaChartLine
+                          className="
+                            text-violet-400
+                            text-xl
+                          "
+                        />
+
+                      </div>
+
+                      <div>
+
+                        <p
+                          className="
+                            text-[10px] sm:text-xs
+                            uppercase tracking-widest
+                            text-violet-300
+                            font-medium mb-1
+                          "
+                        >
+                          Current CGPA
+                        </p>
+
+                        <p
+                          className="
+                            text-2xl sm:text-3xl
+                            font-bold text-zinc-100
+                          "
+                        >
+
+                          {edu.cgpa}
+
+                          <span
+                            className="
+                              ml-1 text-sm
+                              font-medium text-zinc-500
+                            "
+                          >
+                            / 4.00
+                          </span>
+
+                        </p>
+
+                      </div>
+
+                    </div>
+
+                    {/* CGPA Progress Bar */}
+
+                    <div
+                      className="
+                        mt-4 h-1.5
+                        bg-white/10 rounded-full
+                        overflow-hidden
+                      "
+                    >
+
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{
+                          width: inView
+                            ? `${(Number(edu.cgpa) / 4) * 100}%`
+                            : 0
+                        }}
+                        transition={{
+                          duration: 1.5,
+                          delay: 0.5,
+                          ease: 'easeOut'
+                        }}
+                        className="
+                          h-full rounded-full
+                          bg-gradient-to-r
+                          from-violet-500 to-indigo-400
+                        "
+                      />
+
+                    </div>
+
+                  </div>
+
+                )}
+
+                {/* Achievements */}
+
+                <div className="mt-6 mb-7">
+
+                  <p
+                    className="
+                      text-[10px] sm:text-xs
+                      uppercase tracking-widest
+                      text-zinc-500
+                      font-semibold mb-4
+                    "
+                  >
+                    Key Achievements
+                  </p>
+
+                  <ul className="space-y-3">
+
                     {edu.achievements.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2 sm:gap-3 text-xs sm:text-sm text-gray-400">
-                        <FaCheckCircle className="text-emerald-500 mt-0.5 sm:mt-1 flex-shrink-0 text-xs sm:text-sm" />
-                        <span className="flex-1">{item}</span>
+
+                      <li
+                        key={i}
+                        className="
+                          flex items-start gap-3
+                          text-sm text-zinc-400
+                          leading-relaxed
+                        "
+                      >
+
+                        <FaCheckCircle
+                          className="
+                            text-violet-400
+                            text-sm mt-1
+                            flex-shrink-0
+                          "
+                        />
+
+                        <span>{item}</span>
+
                       </li>
+
                     ))}
+
                   </ul>
+
                 </div>
 
                 {/* Footer Status */}
-                <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-white/5 flex items-center justify-between">
-                  <span className={`text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] ${edu.status === 'In Progress' ? 'text-amber-400' : 'text-emerald-400'}`}>
+
+                <div
+                  className="
+                    mt-auto pt-5
+                    border-t border-white/[0.07]
+                    flex items-center justify-between
+                  "
+                >
+
+                  <div
+                    className={`
+                      inline-flex items-center gap-2
+                      px-3 py-1.5 rounded-full
+                      text-[10px] sm:text-xs
+                      font-semibold
+
+                      ${edu.status === 'In Progress'
+                        ? `
+                          bg-violet-500/10
+                          text-violet-300
+                          border border-violet-400/20
+                        `
+                        : `
+                          bg-white/[0.04]
+                          text-zinc-400
+                          border border-white/10
+                        `
+                      }
+                    `}
+                  >
+
+                    {edu.status === 'In Progress' ? (
+
+                      <FiClock className="text-xs" />
+
+                    ) : (
+
+                      <FaCheckCircle className="text-xs" />
+
+                    )}
+
                     {edu.status}
-                  </span>
-                  <FiAward className="text-gray-600 group-hover:text-emerald-400 transition-colors text-base sm:text-lg" />
+
+                  </div>
+
+                  <FiAward
+                    className="
+                      text-xl text-zinc-600
+                      group-hover:text-violet-400
+                      transition-colors duration-300
+                    "
+                  />
+
                 </div>
+
               </div>
-            </motion.div>
+
+            </motion.article>
+
           ))}
+
         </motion.div>
 
-        {/* Bottom CTA / Quote - Responsive */}
-        <motion.div 
+        {/* Continuous Learning Section */}
+
+        <motion.div
           variants={itemVariants}
           initial="hidden"
           animate={controls}
-          className="mt-12 sm:mt-16 lg:mt-20 flex justify-center"
+          className="
+            mt-12 sm:mt-16 lg:mt-20
+            flex justify-center
+          "
         >
-          <div className="relative px-4 sm:px-6 lg:px-8 py-3 sm:py-4 bg-gray-900/50 rounded-xl sm:rounded-2xl border border-white/5 backdrop-blur-sm group hover:border-emerald-500/20 transition-all w-full max-w-2xl">
-            <div className="flex items-center gap-3 sm:gap-4">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                <FiTarget className="text-emerald-400 animate-pulse text-sm sm:text-base" />
-              </div>
-              <p className="text-gray-400 text-xs sm:text-sm md:text-base">
-                Focused on <span className="text-white font-semibold">Continuous Learning</span> & Self-Development
+
+          <div
+            className="
+              group relative
+              w-full max-w-2xl
+              px-5 sm:px-7 py-5
+              rounded-2xl
+              bg-[#151520]
+              border border-white/10
+              hover:border-violet-400/30
+              transition-all duration-300
+            "
+          >
+
+            <div
+              className="
+                flex items-center
+                justify-center gap-4
+              "
+            >
+
+              {/* Target Icon */}
+
+              <motion.div
+                whileHover={{
+                  scale: 1.1,
+                  rotate: 10
+                }}
+                className="
+                  w-11 h-11 sm:w-12 sm:h-12
+                  rounded-xl
+                  bg-violet-500/10
+                  border border-violet-400/15
+                  flex items-center justify-center
+                  flex-shrink-0
+                "
+              >
+
+                <FiTarget
+                  className="
+                    text-violet-400
+                    text-xl
+                  "
+                />
+
+              </motion.div>
+
+              {/* Quote */}
+
+              <p
+                className="
+                  text-sm sm:text-base
+                  text-zinc-400 leading-relaxed
+                "
+              >
+
+                Focused on{' '}
+
+                <span
+                  className="
+                    text-violet-300
+                    font-semibold
+                  "
+                >
+                  Continuous Learning
+                </span>
+
+                {' '}& Self-Development
+
               </p>
+
             </div>
+
           </div>
+
         </motion.div>
+
       </div>
+
     </section>
+
   );
+
 };
 
 export default Education;

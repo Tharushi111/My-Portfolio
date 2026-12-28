@@ -22,10 +22,12 @@ import {
   SiGit,
   SiTailwindcss,
   SiTypescript,
-  SiGithub
+  SiGithub,
+  SiAngular,
+  SiDotnet
 } from 'react-icons/si';
 
-import { FaJava, FaUserGraduate } from 'react-icons/fa';
+import { FaJava, FaUserGraduate, FaDatabase } from 'react-icons/fa';
 import aboutImage from '../assets/aboutImage.jpeg';
 
 const About = () => {
@@ -64,7 +66,7 @@ const About = () => {
 
     let techCount = 0;
     const techInterval = setInterval(() => {
-      if (techCount < 10) {
+      if (techCount < 15) {
         techCount++;
         setCountedTechnologies(techCount);
       } else {
@@ -178,12 +180,15 @@ const About = () => {
     { icon: SiTypescript, name: 'TypeScript', color: 'text-blue-600', level: 'Beginner', category: 'Frontend' },
     { icon: SiMongodb, name: 'MongoDB', color: 'text-green-400', level: 'Intermediate', category: 'Database' },
     { icon: SiMysql, name: 'MySQL', color: 'text-blue-300', level: 'Intermediate', category: 'Database' },
-    { icon: SiGit, name: 'Git', color: 'text-orange-600', level: 'Intermediate', category: 'Tools' }
+    { icon: SiGit, name: 'Git', color: 'text-orange-600', level: 'Intermediate', category: 'Tools' },
+    { icon: SiAngular, name: 'Angular', color: 'text-red-500', level: 'Intermediate', category: 'Frontend' },
+    { icon: SiDotnet, name: '.NET', color: 'text-violet-400', level: 'Intermediate', category: 'Backend' },
+    { icon: FaDatabase, name: 'MS SQL Server', color: 'text-red-400', level: 'Intermediate', category: 'Database' }
   ];
 
   const achievements = [
     { number: '10+', label: 'Projects Completed', icon: FiCode, desc: 'Web Applications', count: countedProjects },
-    { number: '10+', label: 'Technologies', icon: FiTrendingUp, desc: 'Mastered', count: countedTechnologies },
+    { number: '15', label: 'Technologies', icon: FiTrendingUp, desc: 'Tech Stack', count: countedTechnologies },
     { number: '4th', label: 'Year Student', icon: FaUserGraduate, desc: 'SLIIT', count: null },
     { number: 'BSc', label: 'IT Degree', icon: FiAward, desc: 'Information Technology', count: null }
   ];
@@ -197,7 +202,7 @@ const About = () => {
   return (
     <motion.section
       id="about"
-      className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-gray-900 to-gray-950 text-white overflow-hidden"
+      className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#101018] to-[#09090f] text-white overflow-hidden"
       ref={ref}
       initial="hidden"
       animate={controls}
@@ -208,17 +213,17 @@ const About = () => {
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-emerald-400/10 rounded-full hidden sm:block"
+            className="absolute w-1 h-1 bg-violet-400/10 rounded-full hidden sm:block"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${(i * 37 + 13) % 100}%`,
+              top: `${(i * 23 + 17) % 100}%`,
             }}
             animate={{
               y: [0, -20, 0],
               opacity: [0.1, 0.3, 0.1],
             }}
             transition={{
-              duration: 4 + Math.random() * 2,
+              duration: 4 + (i % 3),
               repeat: Infinity,
               delay: i * 0.3,
             }}
@@ -234,7 +239,7 @@ const About = () => {
         >
           <div className="inline-flex items-center gap-2 mb-3 sm:mb-4">
             <motion.div 
-              className="h-1 w-6 sm:w-8 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full"
+              className="h-1 w-6 sm:w-8 bg-gradient-to-r from-violet-400 to-indigo-400 rounded-full"
               initial={{ width: 0 }}
               animate={controls}
               variants={{
@@ -243,13 +248,13 @@ const About = () => {
               }}
             />
             <motion.span 
-              className="text-emerald-400 font-medium tracking-wider text-xs sm:text-sm"
+              className="text-violet-400 font-medium tracking-wider text-xs sm:text-sm"
               variants={itemVariants}
             >
               ABOUT ME
             </motion.span>
             <motion.div 
-              className="h-1 w-6 sm:w-8 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full"
+              className="h-1 w-6 sm:w-8 bg-gradient-to-r from-indigo-400 to-violet-400 rounded-full"
               initial={{ width: 0 }}
               animate={controls}
               variants={{
@@ -262,10 +267,10 @@ const About = () => {
             className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6"
             variants={fadeInUp}
           >
-            Get to Know <span className="text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text">Me</span>
+            Get to Know <span className="text-transparent bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text">Me</span>
           </motion.h2>
           <motion.p 
-            className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto px-4 sm:px-0"
+            className="text-base sm:text-lg lg:text-xl text-zinc-400 max-w-3xl mx-auto px-4 sm:px-0"
             variants={fadeInUp}
           >
             Learn about my journey, skills, and passion for technology
@@ -282,7 +287,7 @@ const About = () => {
               variants={slideInLeft}
             >
               <motion.div
-                className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl lg:shadow-2xl border-2 sm:border-4 border-emerald-500/30"
+                className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl lg:shadow-2xl border-2 sm:border-4 border-violet-500/30"
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
@@ -292,23 +297,23 @@ const About = () => {
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101018]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </motion.div>
             </motion.div>
 
             {/* Education Card */}
             <motion.div 
-              className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-emerald-500/20 backdrop-blur-sm"
+              className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#151520]/50 to-[#101018]/50 border border-violet-500/20 backdrop-blur-sm"
               variants={cardVariants}
               custom={0}
               whileHover={{ y: -5, transition: { duration: 0.2 } }}
             >
               <div className="flex items-center gap-3 mb-3 sm:mb-4">
                 <motion.div 
-                  className="p-1.5 sm:p-2 bg-emerald-500/10 rounded-lg"
+                  className="p-1.5 sm:p-2 bg-violet-500/10 rounded-lg"
                   whileHover={{ rotate: 10, scale: 1.1 }}
                 >
-                  <FiBookOpen className="text-xl sm:text-2xl text-emerald-400" />
+                  <FiBookOpen className="text-xl sm:text-2xl text-violet-400" />
                 </motion.div>
                 <h4 className="text-lg sm:text-xl font-bold text-white">Education</h4>
               </div>
@@ -316,12 +321,12 @@ const About = () => {
               <div className="space-y-2 sm:space-y-3">
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0">
-                    <h5 className="text-base sm:text-lg font-semibold text-emerald-400 truncate">SLIIT Malabe</h5>
-                    <p className="text-gray-300 text-sm sm:text-base">BSc in Information Technology</p>
-                    <p className="text-gray-400 text-xs sm:text-sm">2023 - Present</p>
+                    <h5 className="text-base sm:text-lg font-semibold text-violet-400 truncate">SLIIT Malabe</h5>
+                    <p className="text-zinc-300 text-sm sm:text-base">BSc in Information Technology</p>
+                    <p className="text-zinc-400 text-xs sm:text-sm">2023 - Present</p>
                   </div>
                   <motion.span 
-                    className="px-2 py-1 sm:px-3 sm:py-1 bg-emerald-500/10 text-emerald-400 text-xs sm:text-sm rounded-full border border-emerald-500/20 ml-2 flex-shrink-0"
+                    className="px-2 py-1 sm:px-3 sm:py-1 bg-violet-500/10 text-violet-400 text-xs sm:text-sm rounded-full border border-violet-500/20 ml-2 flex-shrink-0"
                     whileHover={{ scale: 1.05 }}
                   >
                     4th Year
@@ -339,17 +344,17 @@ const About = () => {
               variants={slideInRight}
             >
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-                Hello, I'm <span className="text-transparent bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text">Tharushi Paranagama</span>
+                Hello, I'm <span className="text-transparent bg-gradient-to-r from-violet-300 to-indigo-300 bg-clip-text">Tharushi Paranagama</span>
               </h3>
               
-              <div className="space-y-3 sm:space-y-4 text-gray-300">
+              <div className="space-y-3 sm:space-y-4 text-zinc-300">
                 <motion.p 
                   className="text-sm sm:text-base lg:text-lg leading-relaxed"
                   variants={itemVariants}
                 >
-                  I'm a passionate <span className="text-emerald-400 font-semibold">4th year IT undergraduate</span> at 
+                  I'm a passionate <span className="text-violet-400 font-semibold">4th year IT undergraduate</span> at 
                   Sri Lanka Institute of Information Technology (SLIIT), currently pursuing my 
-                  <span className="text-cyan-400 font-semibold"> Bachelor's degree in Information Technology</span>.
+                  <span className="text-indigo-400 font-semibold"> Bachelor's degree in Information Technology</span>.
                 </motion.p>
                 <motion.p 
                   className="text-sm sm:text-base lg:text-lg leading-relaxed"
@@ -380,25 +385,25 @@ const About = () => {
               {expertiseAreas.map((area, index) => (
                 <motion.div 
                   key={index} 
-                  className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-emerald-500/10 hover:border-emerald-500/40 transition-all duration-300 h-full"
+                  className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#151520]/50 to-[#101018]/50 border border-violet-500/10 hover:border-violet-500/40 transition-all duration-300 h-full"
                   variants={cardVariants}
                   custom={index}
                   whileHover={{ 
                     y: -6,
-                    boxShadow: "0 10px 25px rgba(16, 185, 129, 0.15)",
+                    boxShadow: "0 10px 25px rgba(139, 92, 246, 0.15)",
                     transition: { duration: 0.3 }
                   }}
                 >
                   <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
                     <motion.div 
-                      className="p-1.5 sm:p-2 bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 rounded-lg"
+                      className="p-1.5 sm:p-2 bg-gradient-to-br from-violet-500/20 to-indigo-500/20 rounded-lg"
                       whileHover={{ scale: 1.1, rotate: 5 }}
                     >
-                      <area.icon className="text-lg sm:text-xl text-emerald-400" />
+                      <area.icon className="text-lg sm:text-xl text-violet-400" />
                     </motion.div>
                     <h4 className="font-bold text-white text-sm sm:text-base lg:text-lg">{area.title}</h4>
                   </div>
-                  <p className="text-xs sm:text-sm text-gray-400">{area.desc}</p>
+                  <p className="text-xs sm:text-sm text-zinc-400">{area.desc}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -408,27 +413,27 @@ const About = () => {
               {achievements.map((item, index) => (
                 <motion.div 
                   key={index} 
-                  className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gray-800/30 border border-emerald-500/10 hover:border-emerald-500/40 transition-all duration-300"
+                  className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-[#151520]/30 border border-violet-500/10 hover:border-violet-500/40 transition-all duration-300"
                   variants={cardVariants}
                   custom={index}
                   whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
                 >
                   <div className="text-center">
-                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-400 mb-1 flex justify-center items-center">
+                    <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-violet-400 mb-1 flex justify-center items-center">
                       {item.count !== null ? (
                         <motion.span
                           initial={{ opacity: 0, scale: 0.5 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ duration: 0.5 }}
                         >
-                          {item.count}+
+                          {item.count}{item.label === 'Projects Completed' ? '+' : ''}
                         </motion.span>
                       ) : (
                         <span className="text-lg sm:text-xl lg:text-3xl">{item.number}</span>
                       )}
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-gray-300 truncate">{item.label}</div>
-                    <div className="text-xs text-gray-400 mt-1 truncate">{item.desc}</div>
+                    <div className="text-xs sm:text-sm font-medium text-zinc-300 truncate">{item.label}</div>
+                    <div className="text-xs text-zinc-400 mt-1 truncate">{item.desc}</div>
                   </div>
                 </motion.div>
               ))}
@@ -447,10 +452,10 @@ const About = () => {
               className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4"
               variants={fadeInUp}
             >
-              My <span className="text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text">Tech Stack</span>
+              My <span className="text-transparent bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text">Tech Stack</span>
             </motion.h3>
             <motion.p 
-              className="text-gray-400 max-w-2xl mx-auto mb-6 sm:mb-8 text-sm sm:text-base px-4 sm:px-0"
+              className="text-zinc-400 max-w-2xl mx-auto mb-6 sm:mb-8 text-sm sm:text-base px-4 sm:px-0"
               variants={fadeInUp}
             >
               Technologies and programming languages I use to build modern web applications
@@ -459,7 +464,7 @@ const About = () => {
 
           {/* Skills Grid */}
           <motion.div 
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
             variants={containerVariants}
             initial="hidden"
             animate={controls}
@@ -470,7 +475,7 @@ const About = () => {
                 custom={index}
                 variants={techIconVariants}
                 whileHover="hover"
-                className="group relative p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700 hover:border-emerald-500/40 transition-all duration-300"
+                className="group relative p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-b from-[#151520]/50 to-[#101018]/50 border border-zinc-800 hover:border-violet-500/40 transition-all duration-300"
               >
                 <div className="flex flex-col items-center justify-center space-y-2 sm:space-y-3">
                   {/* Skill Icon */}
@@ -485,11 +490,11 @@ const About = () => {
                   
                   {/* Skill Info */}
                   <div className="text-center space-y-1">
-                    <p className="font-medium text-white text-xs sm:text-sm truncate w-full">{lang.name}</p>
+                    <p className="font-medium text-white text-xs sm:text-sm break-words w-full">{lang.name}</p>
                     <div className="flex flex-col items-center gap-1">
-                      <span className="text-xs text-gray-400 truncate">{lang.level}</span>
+                      <span className="text-xs text-zinc-400 truncate">{lang.level}</span>
                       <span className={`px-1.5 sm:px-2 py-0.5 text-xs rounded-full ${lang.category === 'Frontend' ? 'bg-blue-500/10 text-blue-400' : 
-                                        lang.category === 'Backend' ? 'bg-green-500/10 text-green-400' :
+                                        lang.category === 'Backend' ? 'bg-indigo-500/10 text-indigo-400' :
                                         lang.category === 'Database' ? 'bg-purple-500/10 text-purple-400' :
                                         'bg-orange-500/10 text-orange-400'}`}>
                         {lang.category}
@@ -509,7 +514,7 @@ const About = () => {
             <div className="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
               <motion.a 
                 href="#projects" 
-                className="px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold text-sm sm:text-base transition-all duration-300"
+                className="px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-semibold text-sm sm:text-base transition-all duration-300"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -519,7 +524,7 @@ const About = () => {
                 href="https://github.com/Tharushi111" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-gray-800 border border-emerald-500/30 hover:border-emerald-400 text-emerald-400 text-sm sm:text-base transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-[#151520] border border-violet-500/30 hover:border-violet-400 text-violet-400 text-sm sm:text-base transition-all duration-300"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
               >

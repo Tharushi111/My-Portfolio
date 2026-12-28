@@ -7,7 +7,7 @@ import { FaWhatsapp, FaLinkedin, FaGithub, FaRegEnvelope } from 'react-icons/fa'
 const Contact = () => {
   const [ref, inView] = useInView({
     threshold: 0.1,
-    triggerOnce: false
+    triggerOnce: true
   });
   
   const controls = useAnimation();
@@ -44,7 +44,7 @@ const Contact = () => {
     setToast({ show: true, type, title, message });
 
     setTimeout(() => {
-      setToast({ ...toast, show: false });
+      setToast(previous => ({ ...previous, show: false }));
     }, 5000);
   };
 
@@ -64,11 +64,12 @@ const Contact = () => {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: encode({ 'form-name': 'contact', ...formData })
     })
-      .then(() => {
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         showToast(
           'success',
           'Message Sent Successfully! ',
-          "Your message has been delivered. I'll get back to you within 24 hours."
+          "Your message has been submitted. Thank you for reaching out!"
         );
         setFormData({ name: '', email: '', subject: '', message: '' });
       })
@@ -125,37 +126,37 @@ const Contact = () => {
   };
 
   const socialLinks = [
-    { icon: FaWhatsapp, href: "https://wa.me/94743572773", label: "WhatsApp", color: "from-green-500 to-emerald-600", bgColor: "bg-green-500/10", textColor: "text-green-400" },
-    { icon: FaLinkedin, href: "https://www.linkedin.com/in/tharushi-paranagama-a0b657355", label: "LinkedIn", color: "from-blue-600 to-blue-800", bgColor: "bg-blue-500/10", textColor: "text-blue-400" },
-    { icon: FaGithub, href: "https://github.com/Tharushi111", label: "GitHub", color: "from-gray-800 to-gray-900", bgColor: "bg-gray-500/10", textColor: "text-gray-400" },
+    { icon: FaWhatsapp, href: "https://wa.me/94743572773", label: "WhatsApp", color: "from-violet-500 to-violet-600", bgColor: "bg-violet-500/10", textColor: "text-violet-400" },
+    { icon: FaLinkedin, href: "https://www.linkedin.com/in/tharushi-paranagama-a0b657355", label: "LinkedIn", color: "from-indigo-600 to-indigo-800", bgColor: "bg-indigo-500/10", textColor: "text-indigo-400" },
+    { icon: FaGithub, href: "https://github.com/Tharushi111", label: "GitHub", color: "from-gray-800 to-gray-900", bgColor: "bg-gray-500/10", textColor: "text-zinc-400" },
     { icon: FiMail, href: "mailto:tharushiparanagama1@gmail.com", label: "Email", color: "from-red-500 to-red-700", bgColor: "bg-red-500/10", textColor: "text-red-400" }
   ];
 
   return (
     <motion.section
       id="contact"
-      className="relative py-12 md:py-20 lg:py-24 bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 overflow-hidden"
+      className="relative py-12 md:py-20 lg:py-24 bg-[#09090f] overflow-hidden"
       ref={ref}
       initial="hidden"
       animate={controls}
       variants={containerVariants}
     >
       {/* Animated Background Particles - Reduced on mobile */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(8)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-emerald-400/10 rounded-full hidden sm:block"
+            className="absolute w-1 h-1 bg-violet-400/10 rounded-full hidden sm:block"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${((i * 37 + 13) % 100)}%`,
+              top: `${((i * 53 + 21) % 100)}%`,
             }}
             animate={{
               y: [0, -20, 0],
               opacity: [0.1, 0.3, 0.1],
             }}
             transition={{
-              duration: 3 + Math.random() * 2,
+              duration: 3 + (i % 3),
               repeat: Infinity,
               delay: i * 0.3,
             }}
@@ -164,7 +165,7 @@ const Contact = () => {
         
         {/* Glow Effects - Reduced on mobile */}
         <motion.div
-          className="absolute top-20 left-1/4 w-64 h-64 md:w-96 md:h-96 bg-gradient-to-r from-emerald-500/10 to-cyan-500/5 rounded-full blur-2xl md:blur-3xl"
+          className="absolute top-20 left-1/4 w-64 h-64 md:w-96 md:h-96 bg-gradient-to-r from-violet-500/10 to-indigo-500/5 rounded-full blur-2xl md:blur-3xl"
           animate={{
             scale: [1, 1.1, 1],
             opacity: [0.3, 0.5, 0.3],
@@ -176,7 +177,7 @@ const Contact = () => {
           }}
         />
         <motion.div
-          className="absolute bottom-20 right-1/4 w-64 h-64 md:w-96 md:h-96 bg-gradient-to-l from-purple-500/10 to-pink-500/5 rounded-full blur-2xl md:blur-3xl"
+          className="absolute bottom-20 right-1/4 w-64 h-64 md:w-96 md:h-96 bg-gradient-to-l from-violet-500/10 to-indigo-500/5 rounded-full blur-2xl md:blur-3xl"
           animate={{
             scale: [1.1, 1, 1.1],
             opacity: [0.5, 0.3, 0.5],
@@ -195,19 +196,19 @@ const Contact = () => {
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -50 }}
-          className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[90%] sm:max-w-md px-4"
+          className="fixed top-4 left-1/2 transform -translate-x-1/2 z-[60] w-[90%] sm:max-w-md px-4"
         >
           <div
             className={`rounded-xl md:rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl ${
               toast.type === 'success'
-                ? 'bg-gradient-to-r from-emerald-500/20 to-green-500/10 border border-emerald-500/30'
-                : 'bg-gradient-to-r from-red-500/20 to-orange-500/10 border border-red-500/30'
+                ? 'bg-[#181822] border border-violet-500/30'
+                : 'bg-[#181822] border border-red-500/30'
             }`}
           >
             <div className="p-4 md:p-5 flex items-start">
               <div className="flex-shrink-0">
                 {toast.type === 'success' ? (
-                  <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-r from-emerald-500 to-green-500 rounded-lg md:rounded-xl flex items-center justify-center">
+                  <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-r from-violet-500 to-violet-500 rounded-lg md:rounded-xl flex items-center justify-center">
                     <FiCheckCircle className="w-5 h-5 md:w-6 md:h-6 text-white" />
                   </div>
                 ) : (
@@ -221,14 +222,14 @@ const Contact = () => {
                 <div className="flex justify-between items-start">
                   <h3
                     className={`text-base md:text-lg font-bold truncate ${
-                      toast.type === 'success' ? 'text-emerald-300' : 'text-red-300'
+                      toast.type === 'success' ? 'text-violet-300' : 'text-red-300'
                     }`}
                   >
                     {toast.title}
                   </h3>
                   <motion.button
                     onClick={() => setToast({ ...toast, show: false })}
-                    className="ml-2 text-gray-400 hover:text-white transition-colors flex-shrink-0"
+                    className="ml-2 text-zinc-400 hover:text-white transition-colors flex-shrink-0"
                     whileHover={{ rotate: 90 }}
                     whileTap={{ scale: 0.9 }}
                   >
@@ -237,7 +238,7 @@ const Contact = () => {
                 </div>
                 <p
                   className={`mt-1 text-xs md:text-sm ${
-                    toast.type === 'success' ? 'text-emerald-400/80' : 'text-red-400/80'
+                    toast.type === 'success' ? 'text-violet-400/80' : 'text-red-400/80'
                   } line-clamp-2`}
                 >
                   {toast.message}
@@ -247,12 +248,12 @@ const Contact = () => {
                 <div className="mt-2 md:mt-3">
                   <div
                     className={`h-1 w-full ${
-                      toast.type === 'success' ? 'bg-emerald-500/20' : 'bg-red-500/20'
+                      toast.type === 'success' ? 'bg-violet-500/20' : 'bg-red-500/20'
                     } rounded-full overflow-hidden`}
                   >
                     <motion.div
                       className={`h-full ${
-                        toast.type === 'success' ? 'bg-emerald-500' : 'bg-red-500'
+                        toast.type === 'success' ? 'bg-violet-500' : 'bg-red-500'
                       }`}
                       initial={{ width: "100%" }}
                       animate={{ width: "0%" }}
@@ -266,7 +267,7 @@ const Contact = () => {
         </motion.div>
       )}
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 z-10">
         {/* Section Header - Responsive text sizes */}
         <motion.div 
           className="text-center mb-12 md:mb-16 lg:mb-20"
@@ -276,20 +277,20 @@ const Contact = () => {
             className="inline-flex items-center gap-2 mb-4 md:mb-6"
             variants={itemVariants}
           >
-            <div className="h-1 w-6 md:w-8 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full"></div>
-            <FaRegEnvelope className="text-2xl md:text-3xl text-emerald-400" />
-            <div className="h-1 w-6 md:w-8 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full"></div>
+            <div className="h-1 w-6 md:w-8 bg-gradient-to-r from-violet-400 to-indigo-400 rounded-full"></div>
+            <FaRegEnvelope className="text-2xl md:text-3xl text-violet-400" />
+            <div className="h-1 w-6 md:w-8 bg-gradient-to-r from-indigo-400 to-violet-400 rounded-full"></div>
           </motion.div>
           
           <motion.h2 
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6"
             variants={itemVariants}
           >
-            Get In <span className="text-transparent bg-gradient-to-r from-emerald-400 via-cyan-400 to-green-500 bg-clip-text">Touch</span>
+            Get In <span className="text-transparent bg-gradient-to-r from-violet-300 via-violet-400 to-indigo-400 bg-clip-text">Touch</span>
           </motion.h2>
           
           <motion.p 
-            className="text-base sm:text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed px-4 sm:px-0"
+            className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed px-4 sm:px-0"
             variants={itemVariants}
           >
             Let's create something amazing together. Drop me a message and let's bring your ideas to life! 
@@ -300,7 +301,7 @@ const Contact = () => {
           {/* Left Contact Info */}
           <div className="space-y-6 md:space-y-8">
             <motion.div 
-              className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-8 border border-emerald-500/20 shadow-xl md:shadow-2xl shadow-black/30"
+              className="bg-[#151520] backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-8 border border-violet-500/20 shadow-xl md:shadow-2xl shadow-black/30"
               variants={cardVariants}
               whileHover="hover"
             >
@@ -308,8 +309,8 @@ const Contact = () => {
                 className="inline-flex items-center gap-3 mb-4 md:mb-6"
                 variants={itemVariants}
               >
-                <div className="p-2 md:p-3 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-lg md:rounded-xl">
-                  <FiMessageSquare className="text-xl md:text-2xl text-emerald-400" />
+                <div className="p-2 md:p-3 bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-lg md:rounded-xl">
+                  <FiMessageSquare className="text-xl md:text-2xl text-violet-400" />
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold text-white">
                   Let's Build the Future Together! 
@@ -317,7 +318,7 @@ const Contact = () => {
               </motion.div>
               
               <motion.p 
-                className="text-gray-300 mb-6 md:mb-8 leading-relaxed text-sm md:text-lg"
+                className="text-zinc-300 mb-6 md:mb-8 leading-relaxed text-sm md:text-lg"
                 variants={itemVariants}
               >
                 Whether you have a groundbreaking project idea, need technical expertise,
@@ -328,9 +329,9 @@ const Contact = () => {
               <div className="space-y-4 md:space-y-6">
                 {/* Contact Items */}
                 {[
-                  { icon: FiMail, title: "Email", content: "tharushiparanagama1@gmail.com", href: "mailto:tharushiparanagama1@gmail.com", color: "text-emerald-400", bg: "bg-emerald-500/10" },
-                  { icon: FiPhone, title: "Phone", content: "+94 74 357 2773", href: "tel:+94743572773", color: "text-cyan-400", bg: "bg-cyan-500/10" },
-                  { icon: FiMapPin, title: "Location", content: "Malabe, Sri Lanka", color: "text-purple-400", bg: "bg-purple-500/10" }
+                  { icon: FiMail, title: "Email", content: "tharushiparanagama1@gmail.com", href: "mailto:tharushiparanagama1@gmail.com", color: "text-violet-400", bg: "bg-violet-500/10" },
+                  { icon: FiPhone, title: "Phone", content: "+94 74 357 2773", href: "tel:+94743572773", color: "text-indigo-400", bg: "bg-indigo-500/10" },
+                  { icon: FiMapPin, title: "Location", content: "Malabe, Sri Lanka", color: "text-violet-400", bg: "bg-violet-500/10" }
                 ].map((contact, index) => (
                   <motion.a
                     key={index}
@@ -338,20 +339,20 @@ const Contact = () => {
                     variants={itemVariants}
                     custom={index}
                     whileHover={{ x: 5 }}
-                    className="flex items-center gap-3 md:gap-4 p-3 md:p-4 rounded-lg md:rounded-xl bg-gradient-to-r from-gray-800/50 to-gray-900/50 border border-gray-700 hover:border-emerald-500/50 transition-all duration-300 group"
+                    className="flex items-center gap-3 md:gap-4 p-3 md:p-4 rounded-lg md:rounded-xl bg-[#101018] border border-white/10 hover:border-violet-500/50 transition-all duration-300 group"
                   >
                     <div className={`p-2 md:p-3 rounded-lg md:rounded-xl ${contact.bg} group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>
                       <contact.icon className={`text-lg md:text-2xl ${contact.color}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-white font-semibold mb-1 text-sm md:text-base group-hover:text-emerald-400 transition-colors truncate">
+                      <h4 className="text-white font-semibold mb-1 text-sm md:text-base group-hover:text-violet-400 transition-colors truncate">
                         {contact.title}
                       </h4>
-                      <p className="text-gray-400 text-xs md:text-sm group-hover:text-gray-300 transition-colors truncate">
+                      <p className="text-zinc-400 text-xs md:text-sm group-hover:text-zinc-300 transition-colors break-all">
                         {contact.content}
                       </p>
                     </div>
-                    <div className="text-gray-600 group-hover:text-emerald-400 transition-colors flex-shrink-0">
+                    <div className="text-zinc-600 group-hover:text-violet-400 transition-colors flex-shrink-0">
                       <FiGlobe className="text-lg md:text-xl" />
                     </div>
                   </motion.a>
@@ -360,7 +361,7 @@ const Contact = () => {
 
               {/* Social Links */}
               <motion.div 
-                className="mt-8 md:mt-10 pt-6 md:pt-8 border-t border-gray-700"
+                className="mt-8 md:mt-10 pt-6 md:pt-8 border-t border-white/10"
                 variants={itemVariants}
               >
                 <h4 className="text-lg md:text-xl font-bold text-white mb-4 md:mb-6">Connect With Me</h4>
@@ -375,7 +376,7 @@ const Contact = () => {
                       custom={index}
                       whileHover={{ y: -5, scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`group relative p-3 md:p-4 rounded-lg md:rounded-xl ${social.bgColor} border border-gray-700 hover:border-${social.textColor.split('-')[1]}-500/50 transition-all duration-300`}
+                      className={`group relative p-3 md:p-4 rounded-lg md:rounded-xl ${social.bgColor} border border-white/10 hover:border-violet-400/50 transition-all duration-300`}
                     >
                       <div className="flex flex-col items-center gap-1 md:gap-2">
                         <div className={`p-1 md:p-2 rounded-md md:rounded-lg ${social.bgColor}`}>
@@ -393,7 +394,7 @@ const Contact = () => {
 
           {/* Right Contact Form */}
           <motion.div 
-            className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-8 border border-emerald-500/20 shadow-xl md:shadow-2xl shadow-black/30"
+            className="bg-[#151520] backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-8 border border-violet-500/20 shadow-xl md:shadow-2xl shadow-black/30"
             variants={cardVariants}
             whileHover="hover"
           >
@@ -402,12 +403,12 @@ const Contact = () => {
               variants={itemVariants}
             >
               <div className="flex items-center gap-3 mb-3 md:mb-4">
-                <div className="p-2 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-lg md:rounded-xl">
-                  <FiUser className="text-xl md:text-2xl text-emerald-400" />
+                <div className="p-2 bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-lg md:rounded-xl">
+                  <FiUser className="text-xl md:text-2xl text-violet-400" />
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold text-white">Send Me a Message</h3>
               </div>
-              <p className="text-gray-400 text-sm md:text-base">I typically respond within 24 hours</p>
+              <p className="text-zinc-400 text-sm md:text-base">I typically respond within 24 hours</p>
             </motion.div>
 
             <form
@@ -425,7 +426,7 @@ const Contact = () => {
                   variants={itemVariants}
                 >
                   <div className="flex items-center gap-2 text-white mb-2 md:mb-3 font-semibold text-sm md:text-base">
-                    <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-emerald-500"></span>
+                    <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-violet-500"></span>
                     <span>Full Name</span>
                   </div>
                   <div className="relative">
@@ -435,10 +436,10 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 md:px-5 md:py-4 bg-gray-800/70 border border-gray-600 rounded-xl text-white focus:outline-none focus:border-emerald-500 focus:bg-gray-800 transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base"
+                      className="w-full px-4 py-3 md:px-5 md:py-4 bg-[#101018] border border-white/10 rounded-xl text-white focus:outline-none focus:border-violet-500 focus:bg-[#181822] transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base"
                       placeholder="Enter your name"
                     />
-                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-500/0 to-cyan-500/0 group-hover:from-emerald-500/5 group-hover:to-cyan-500/5 transition-all duration-300 pointer-events-none"></div>
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-violet-500/0 to-indigo-500/0 group-hover:from-violet-500/5 group-hover:to-indigo-500/5 transition-all duration-300 pointer-events-none"></div>
                   </div>
                 </motion.div>
 
@@ -447,7 +448,7 @@ const Contact = () => {
                   variants={itemVariants}
                 >
                   <div className="flex items-center gap-2 text-white mb-2 md:mb-3 font-semibold text-sm md:text-base">
-                    <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-cyan-500"></span>
+                    <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-indigo-500"></span>
                     <span>Email Address</span>
                   </div>
                   <div className="relative">
@@ -457,10 +458,10 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 md:px-5 md:py-4 bg-gray-800/70 border border-gray-600 rounded-xl text-white focus:outline-none focus:border-emerald-500 focus:bg-gray-800 transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base"
+                      className="w-full px-4 py-3 md:px-5 md:py-4 bg-[#101018] border border-white/10 rounded-xl text-white focus:outline-none focus:border-violet-500 focus:bg-[#181822] transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base"
                       placeholder="your@email.com"
                     />
-                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-500/0 to-cyan-500/0 group-hover:from-emerald-500/5 group-hover:to-cyan-500/5 transition-all duration-300 pointer-events-none"></div>
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-violet-500/0 to-indigo-500/0 group-hover:from-violet-500/5 group-hover:to-indigo-500/5 transition-all duration-300 pointer-events-none"></div>
                   </div>
                 </motion.div>
               </div>
@@ -470,7 +471,7 @@ const Contact = () => {
                 variants={itemVariants}
               >
                 <div className="flex items-center gap-2 text-white mb-2 md:mb-3 font-semibold text-sm md:text-base">
-                  <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-purple-500"></span>
+                  <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-violet-500"></span>
                   <span>Subject</span>
                 </div>
                 <div className="relative">
@@ -480,10 +481,10 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 md:px-5 md:py-4 bg-gray-800/70 border border-gray-600 rounded-xl text-white focus:outline-none focus:border-emerald-500 focus:bg-gray-800 transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base"
+                    className="w-full px-4 py-3 md:px-5 md:py-4 bg-[#101018] border border-white/10 rounded-xl text-white focus:outline-none focus:border-violet-500 focus:bg-[#181822] transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base"
                     placeholder="Let's work together!"
                   />
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-500/0 to-cyan-500/0 group-hover:from-emerald-500/5 group-hover:to-cyan-500/5 transition-all duration-300 pointer-events-none"></div>
+                  <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-violet-500/0 to-indigo-500/0 group-hover:from-violet-500/5 group-hover:to-indigo-500/5 transition-all duration-300 pointer-events-none"></div>
                 </div>
               </motion.div>
 
@@ -492,7 +493,7 @@ const Contact = () => {
                 variants={itemVariants}
               >
                 <div className="flex items-center gap-2 text-white mb-2 md:mb-3 font-semibold text-sm md:text-base">
-                  <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-green-500"></span>
+                  <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-violet-500"></span>
                   <span>Message</span>
                 </div>
                 <div className="relative">
@@ -502,10 +503,10 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows="4"
-                    className="w-full px-4 py-3 md:px-5 md:py-4 bg-gray-800/70 border border-gray-600 rounded-xl text-white focus:outline-none focus:border-emerald-500 focus:bg-gray-800 transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base resize-none"
+                    className="w-full px-4 py-3 md:px-5 md:py-4 bg-[#101018] border border-white/10 rounded-xl text-white focus:outline-none focus:border-violet-500 focus:bg-[#181822] transition-all duration-300 placeholder-gray-400 shadow-inner text-sm md:text-base resize-none"
                     placeholder="Hello! I'd like to discuss a potential project with you..."
                   ></textarea>
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-500/0 to-cyan-500/0 group-hover:from-emerald-500/5 group-hover:to-cyan-500/5 transition-all duration-300 pointer-events-none"></div>
+                  <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-violet-500/0 to-indigo-500/0 group-hover:from-violet-500/5 group-hover:to-indigo-500/5 transition-all duration-300 pointer-events-none"></div>
                 </div>
               </motion.div>
 
@@ -515,7 +516,7 @@ const Contact = () => {
                 variants={itemVariants}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white py-3 md:py-4 lg:py-5 rounded-xl font-bold text-base md:text-lg transition-all duration-300 flex items-center justify-center gap-2 md:gap-3 shadow-xl hover:shadow-2xl hover:shadow-emerald-500/30 ${
+                className={`w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white py-3 md:py-4 lg:py-5 rounded-xl font-bold text-base md:text-lg transition-all duration-300 flex items-center justify-center gap-2 md:gap-3 shadow-xl hover:shadow-2xl hover:shadow-violet-500/30 ${
                   isLoading ? 'opacity-75 cursor-not-allowed' : ''
                 }`}
               >
@@ -544,10 +545,10 @@ const Contact = () => {
               </motion.button>
 
               <motion.p 
-                className="text-center text-gray-400 text-xs md:text-sm mt-4 md:mt-6"
+                className="text-center text-zinc-400 text-xs md:text-sm mt-4 md:mt-6"
                 variants={itemVariants}
               >
-                Your information is secure and will never be shared
+                Your details will be used to respond to your message.
               </motion.p>
             </form>
           </motion.div>
